@@ -143,7 +143,7 @@ module Asy_FIFO
       wire [ptr_width-1:0] wr_fifo_cnt;
       
       assign rd_ptr_bin_wr=gray_2bin(wr1_rp);
-      assign wr_fifo_cnt=wr_add - rd_ptr_bin_wr;
+      assign wr_fifo_cnt=wr_add_next - rd_ptr_bin_wr;
       assign r_full=(wr_fifo_cnt>=depth);
       assign almost_full_comb=(wr_fifo_cnt>=almost_full_th);
       
@@ -163,7 +163,7 @@ module Asy_FIFO
       wire [ptr_width-1:0] rd_fifo_cnt;
       
       assign wr_ptr_bin_rd=gray_2bin(rd1_wp);
-      assign rd_fifo_cnt=wr_ptr_bin_rd - rd_add;
+      assign rd_fifo_cnt=wr_ptr_bin_rd - rd_add_next;
       assign almost_empty_comb=(rd_fifo_cnt<=almost_empty_th);
       assign r_empty=(rd_add_gray_next==rd1_wp);
       
